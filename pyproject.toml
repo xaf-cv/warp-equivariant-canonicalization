@@ -1,0 +1,64 @@
+[tool.poetry]
+name = "wec"
+version = "0.0.1"
+description = ""
+authors = []
+license = "Apache-2.0"
+readme = "README.md"
+packages = [{ include = "wec" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+pyqt5-qt5 = "5.15.2"
+matplotlib = "^3.7.2"
+scipy = "^1.11.1"
+scikit-learn = "^1.3.0"
+scikit-image = "^0.21.0"
+tqdm = "^4.65.0"
+pyqt5 = "5.15.2"
+kornia = ">=0.7.3,<0.8"
+h5py = "^3.9.0"
+pylint = "^2.17.5"
+pytorch-lightning = "^2.5.1"
+einops = "^0.8.0"
+yacs = "^0.1.8"
+ray = "^2.6.2"
+torchinfo = "^1.8.0"
+tensorboard = "^2.14.0"
+pre-commit = "^3.7.0"
+coverage = "^7.4.4"
+genbadge = { extras = ["coverage"], version = "^1.1.1" }
+absl-py = "^2.1.0"
+loguru = "^0.7.2"
+numpy = "1.26"
+torch = { version = "2.7.1+cu128", source = "pytorch" }
+torchvision = { version = "0.22.1+cu128", source = "pytorch" }
+opencv-python = "4.11.0.86"
+opencv-contrib-python = "4.11.0.86"
+x-unet = "^0.4.0"
+torchmetrics = {extras = ["image"], version = "^1.6.2"}
+vismatch = "1.5.0"
+tbparse = "^0.0.9"
+importlib-resources = "^6.5.2"
+cmcrameri = "^1.9"
+
+[[tool.poetry.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+priority = "explicit"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-cov = "^6.0"
+black = "26.10.1"
+
+[tool.black]
+target-version = ["py310"]
+force-exclude = "third_party/"
